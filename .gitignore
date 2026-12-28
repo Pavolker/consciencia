@@ -1,0 +1,7 @@
+node_modules/
+.netlify/
+.maestri/
+.DS_Store
+etl/__pycache__/
+data/consciencia.db-shm
+data/consciencia.db-wal

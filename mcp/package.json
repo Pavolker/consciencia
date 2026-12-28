@@ -1,0 +1,29 @@
+{
+  "name": "consciencia-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for 700 Experimentos da Conscienciologia (Hybrid Search, Graph Traversal, Dual-Process Laya/Jev & Conscienciograma VoI+MCDA)",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node --no-warnings dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "conscienciologia",
+    "sqlite",
+    "fts5",
+    "mcda",
+    "voi",
+    "laya"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

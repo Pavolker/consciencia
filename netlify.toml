@@ -1,0 +1,15 @@
+[build]
+  publish = "web/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = ["data/consciencia.db"]
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

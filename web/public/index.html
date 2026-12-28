@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consciencia — 700 Experimentos da Conscienciologia</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">700</div>
+        <div class="brand-text">
+          <h1>Pesquisa de Paulo Volker sobre &ldquo;700 Experimentos da Conscienciologia&rdquo;</h1>
+          <p class="subtitle">Pesquisa Híbrida, Grafo &amp; Conscienciograma</p>
+        </div>
+      </div>
+
+      <div class="stats-strip" id="stats-strip">
+        <div class="stat-pill"><strong id="stat-sections">40</strong><span>Seções</span></div>
+        <div class="stat-pill"><strong id="stat-subsections">100</strong><span>Subseções</span></div>
+        <div class="stat-pill"><strong id="stat-experiments">700</strong><span>Experimentos</span></div>
+        <div class="stat-pill"><strong id="stat-indices">11</strong><span>Índices</span></div>
+      </div>
+    </header>
+
+    <nav class="tabs-bar module-cards-grid" role="tablist" aria-label="Módulos principais">
+      <button class="tab-btn module-card module-search active" data-tab="search" role="tab" aria-selected="true">
+        <div class="module-card-top">
+          <span class="module-num">01</span>
+          <span class="tab-badge">700 exp. • 11 índices</span>
+        </div>
+        <div class="module-card-title">
+          <span class="tab-icon" aria-hidden="true">⌕</span>
+          <span>Busca Híbrida &amp; Índices</span>
+        </div>
+        <p class="module-card-desc">Pesquise por texto (BM25) ou explore os 11 índices da obra.</p>
+      </button>
+
+      <button class="tab-btn module-card module-experiment" data-tab="experiment" role="tab" aria-selected="false">
+        <div class="module-card-top">
+          <span class="module-num">02</span>
+          <span class="tab-badge" id="current-exp-badge">#01</span>
+        </div>
+        <div class="module-card-title">
+          <span class="tab-icon" aria-hidden="true">📄</span>
+          <span>Ficha 1:1</span>
+        </div>
+        <p class="module-card-desc">Leia a ficha integral com lead-ins, listas e remissões clicáveis.</p>
+      </button>
+
+      <button class="tab-btn module-card module-graph" data-tab="graph" role="tab" aria-selected="false">
+        <div class="module-card-top">
+          <span class="module-num">03</span>
+          <span class="tab-badge">Rede 1–3 hops</span>
+        </div>
+        <div class="module-card-title">
+          <span class="tab-icon" aria-hidden="true">🕸</span>
+          <span>Grafo de Conhecimento</span>
+        </div>
+        <p class="module-card-desc">Visualize conexões entre assuntos, autores, lugares e obras.</p>
+      </button>
+
+      <button class="tab-btn module-card module-consc" data-tab="conscienciograma" role="tab" aria-selected="false">
+        <div class="module-card-top">
+          <span class="module-num">04</span>
+          <span class="tab-badge">232 blocos Teste.</span>
+        </div>
+        <div class="module-card-title">
+          <span class="tab-icon" aria-hidden="true">🧭</span>
+          <span>Conscienciograma &amp; Decisão</span>
+        </div>
+        <p class="module-card-desc">Triagem por relato livre e checklist adaptativo (VoI + MCDA).</p>
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- ABA 1: BUSCA HÍBRIDA & ÍNDICES -->
+      <section id="tab-search" class="tab-panel active">
+        <div class="search-hero card">
+          <div class="search-hero-head">
+            <div class="search-hero-title">
+              <span class="search-hero-icon" aria-hidden="true">⌕</span>
+              <div>
+                <h2>Busca Híbrida nos 700 Experimentos</h2>
+                <p>Pesquisa instantânea em texto integral, títulos, blocos e 10.904 itens numerados</p>
+              </div>
+            </div>
+            <span class="search-engine-badge">FTS5 • BM25</span>
+          </div>
+
+          <div class="search-main-bar">
+            <div class="search-input-wrap">
+              <span class="search-input-icon" aria-hidden="true">🔍</span>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Digite um tema, conceito, palavra-chave ou número do experimento (ex: tenepes, discernimento, 42)..."
+                autocomplete="off"
+              />
+            </div>
+            <button id="search-btn" class="btn-primary btn-search-hero">Buscar</button>
+          </div>
+
+          <div class="search-controls-row">
+            <div class="search-control-group">
+              <label for="section-filter">Seção</label>
+              <select id="section-filter" aria-label="Filtrar por Seção">
+                <option value="">Todas as 40 Seções</option>
+              </select>
+            </div>
+            <div class="search-control-group">
+              <label for="search-index-filter">Filtro de Índice</label>
+              <select id="search-index-filter" aria-label="Filtrar por presença de índice">
+                <option value="">Todos os tipos</option>
+                <option value="test_blocks">Com bloco Teste.</option>
+                <option value="subject_terms">Com Assuntos</option>
+                <option value="persons">Com Pessoas</option>
+                <option value="places">Com Lugares</option>
+                <option value="chronology_events">Com Datas</option>
+                <option value="foreign_terms">Com Estrangeirismos</option>
+                <option value="bibliography_works">Com Bibliografia</option>
+              </select>
+            </div>
+            <div class="search-control-group">
+              <label for="search-order-select">Ordenação</label>
+              <select id="search-order-select" aria-label="Ordenação dos resultados">
+                <option value="id" selected>Ordem Numérica (#01–#700)</option>
+                <option value="relevance">Relevância Textual (BM25)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="search-footer-row">
+            <div class="search-quick-chips" aria-label="Sugestões de busca rápida">
+              <span class="chips-label">Sugestões:</span>
+              <button type="button" class="quick-chip" data-query="tenepes">tenepes</button>
+              <button type="button" class="quick-chip" data-query="discernimento">discernimento</button>
+              <button type="button" class="quick-chip" data-query="holochacra">holochacra</button>
+              <button type="button" class="quick-chip" data-query="projeção">projeção</button>
+              <button type="button" class="quick-chip" data-query="cosmoética">cosmoética</button>
+              <button type="button" class="quick-chip" data-query="">Limpar</button>
+            </div>
+            <div class="search-meta" id="search-meta">Digite um termo ou escolha uma seção / índice abaixo.</div>
+          </div>
+        </div>
+
+        <div class="split-search-grid">
+          <!-- Coluna Esquerda: Resultados dos Experimentos -->
+          <div class="card results-pane">
+            <div class="pane-header">
+              <h2>Experimentos Encontrados</h2>
+              <span class="pill" id="results-count">0</span>
+            </div>
+            <div id="search-results" class="results-list"></div>
+          </div>
+
+          <!-- Coluna Direita: Navegador dos 11 Índices -->
+          <div class="card indices-pane">
+            <div class="pane-header">
+              <h2>11 Índices da Obra</h2>
+              <span class="pill" id="index-total-pill">—</span>
+            </div>
+            <div class="index-selector-bar">
+              <select id="index-type-select" aria-label="Selecionar índice">
+                <option value="sections">1. Seções (40)</option>
+                <option value="subsections">2. Subseções (100)</option>
+                <option value="general_index">3. Índice Geral (700)</option>
+                <option value="glossary_terms">4. Glossário (280)</option>
+                <option value="acronyms">5. Siglas (146)</option>
+                <option value="bibliography_works">6. Bibliografia (5.116)</option>
+                <option value="foreign_terms">7. Estrangeirismos (275)</option>
+                <option value="chronology_events">8. Cronológico (100)</option>
+                <option value="persons">9. Onomástico / Pessoas (491)</option>
+                <option value="places">10. Geográfico / Lugares (196)</option>
+                <option value="subject_terms" selected>11. Remissivo / Assuntos (4.458)</option>
+              </select>
+              <input type="search" id="index-filter-input" placeholder="Filtrar índice..." />
+            </div>
+            <div id="index-items-list" class="index-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2: FICHA 1:1 -->
+      <section id="tab-experiment" class="tab-panel">
+        <div class="exp-toolbar card">
+          <div class="exp-nav-controls">
+            <button id="exp-prev-btn" class="btn-secondary">← Anterior</button>
+            <div class="exp-jump">
+              <label for="exp-jump-input">Experimento #</label>
+              <input type="number" id="exp-jump-input" min="1" max="700" value="1" />
+              <button id="exp-jump-btn" class="btn-primary">Ir</button>
+            </div>
+            <button id="exp-next-btn" class="btn-secondary">Próximo →</button>
+          </div>
+          <div class="exp-quick-actions">
+            <button id="exp-open-graph-btn" class="btn-accent">🕸 Ver no Grafo</button>
+          </div>
+        </div>
+
+        <div class="exp-layout">
+          <article class="card exp-sheet" id="exp-sheet">
+            <div class="empty-state">Carregando ficha...</div>
+          </article>
+
+          <aside class="exp-sidebar">
+            <div class="card sidebar-card" id="exp-meta-card">
+              <h3>Metadados 1:1</h3>
+              <div id="exp-meta-body"></div>
+            </div>
+            <div class="card sidebar-card" id="exp-refs-card">
+              <h3>Remissões &amp; Bibliografia</h3>
+              <div id="exp-refs-body"></div>
+            </div>
+            <div class="card sidebar-card" id="exp-indices-card">
+              <h3>Índices Vinculados</h3>
+              <div id="exp-indices-body"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ABA 3: GRAFO DE CONHECIMENTO -->
+      <section id="tab-graph" class="tab-panel">
+        <div class="card graph-toolbar">
+          <div class="graph-controls-left">
+            <label for="graph-exp-input">Centro (#1–700):</label>
+            <input type="number" id="graph-exp-input" min="1" max="700" value="1" />
+            <label for="graph-hops-select">Saltos:</label>
+            <select id="graph-hops-select">
+              <option value="1">1 hop</option>
+              <option value="2" selected>2 hops</option>
+            </select>
+            <button id="graph-load-btn" class="btn-primary">Explorar Grafo</button>
+          </div>
+          <div class="graph-legend">
+            <span class="legend-item"><i class="dot dot-center"></i>Centro</span>
+            <span class="legend-item"><i class="dot dot-experiment"></i>Experimento</span>
+            <span class="legend-item"><i class="dot dot-subject"></i>Assunto</span>
+            <span class="legend-item"><i class="dot dot-person"></i>Pessoa</span>
+            <span class="legend-item"><i class="dot dot-place"></i>Lugar</span>
+            <span class="legend-item"><i class="dot dot-chronology"></i>Data</span>
+            <span class="legend-item"><i class="dot dot-foreign"></i>Estrangeirismo</span>
+            <span class="legend-item"><i class="dot dot-bibliography"></i>V. Bib.</span>
+          </div>
+        </div>
+
+        <div class="graph-container card">
+          <svg id="graph-svg" viewBox="0 0 1100 640" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="graph-node-inspector" class="graph-inspector">
+            Clique em um nó para inspecionar ou navegar até o experimento.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: CONSCIENCIOGRAMA & DECISÃO (VoI + MCDA) -->
+      <section id="tab-conscienciograma" class="tab-panel">
+        <div class="consc-top-grid">
+          <!-- Relato Livre & Foco -->
+          <div class="card consc-input-card">
+            <h2>Triagem por Relato Livre &amp; Prioridades</h2>
+            <p class="muted">Descreva sua vivência, dúvida ou tema de autoavaliação para classificar nas 40 seções / 100 subseções e recalcular o ranking VoI + MCDA.</p>
+            <textarea
+              id="consc-narrative"
+              rows="4"
+              placeholder="Ex: Tenho buscado aprimorar minha tenepes diária, controlar pensenes ansiosos e melhorar o discernimento parapsíquico..."
+            ></textarea>
+            <div class="consc-input-row">
+              <input type="text" id="consc-focus-input" placeholder="Áreas de foco (separadas por vírgula, ex: tenepes, serenidade)" />
+              <button id="consc-evaluate-btn" class="btn-primary">Avaliar (VoI + MCDA)</button>
+            </div>
+            <div id="consc-classification-result" class="classification-box"></div>
+          </div>
+
+          <!-- Resumo MCDA -->
+          <div class="card consc-summary-card">
+            <h2>Índice Conscienciométrico (MCDA)</h2>
+            <div class="mcda-kpis" id="mcda-kpis">
+              <div class="kpi-box">
+                <span class="kpi-label">Índice Global</span>
+                <strong class="kpi-value" id="kpi-mcda-index">50.0</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Cobertura</span>
+                <strong class="kpi-value" id="kpi-coverage">0%</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Testes Respondidos</span>
+                <strong class="kpi-value" id="kpi-answered">0</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Blocos Teste.</span>
+                <strong class="kpi-value" id="kpi-test-blocks">227</strong>
+              </div>
+            </div>
+            <div class="consc-actions-row">
+              <button id="consc-reset-btn" class="btn-secondary">Zerar Autoavaliação</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="consc-bottom-grid">
+          <!-- Mapa das 40 Seções -->
+          <div class="card">
+            <div class="pane-header">
+              <h2>Mapa das 40 Seções (Incerteza &amp; Peso MCDA)</h2>
+              <span class="pill">40 Seções</span>
+            </div>
+            <div id="sections-heatmap" class="sections-heatmap"></div>
+          </div>
+
+          <!-- Checklist Adaptativo VoI -->
+          <div class="card">
+            <div class="pane-header">
+              <h2>Próximos Blocos <em>Teste.</em> Recomendados (VoI)</h2>
+              <span class="pill" id="voi-count-pill">Top 12</span>
+            </div>
+            <div id="voi-checklist" class="voi-checklist"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      Copyright (c) - MDH - Desenvolvido por Pvolker - 2026 - Versão 1.0
+    </footer>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "consciencia-700-experimentos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pesquisa de Paulo Volker sobre 700 Experimentos da Conscienciologia — Busca Híbrida, Grafo & Conscienciograma",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node web/server.mjs"
+  }
+}
