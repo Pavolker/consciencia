@@ -3,10 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const _moduleDir = path.dirname(fileURLToPath(import.meta.url));
 const CANDIDATE_DB_PATHS = [
   process.env.CONSCIENCIA_DB_PATH,
-  path.join(__dirname, '../data/consciencia.db'),
+  path.join(_moduleDir, '../data/consciencia.db'),
   path.join(process.cwd(), 'data/consciencia.db'),
   '/home/paulovolker/Consciencia/data/consciencia.db',
 ].filter(Boolean);
